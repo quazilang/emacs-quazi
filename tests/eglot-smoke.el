@@ -1,16 +1,16 @@
 ;;; eglot-smoke.el --- Real-client Eglot smoke test for quazi-mode -*- lexical-binding: t; -*-
 
 ;; Run headless:
-;;   QUAZI_LSP_COMMAND=/absolute/path/to/qz emacs --batch -l tests/eglot-smoke.el
+;;   QZ_LSP_COMMAND=/absolute/path/to/qz emacs --batch -l tests/eglot-smoke.el
 ;; Opens a temporary Quazi project through quazi-mode, lets Eglot start
 ;; `qz lsp`, and checks hover and go-to-definition answers.
 
 (require 'eglot)
 
-;; With QUAZI_SMOKE_INSTALLED=1 (tests/install-smoke.sh) quazi-mode comes
+;; With QZ_SMOKE_INSTALLED=1 (tests/install-smoke.sh) quazi-mode comes
 ;; from the installed package: nothing is required here, `.qz' must select
 ;; the mode through the package autoloads, and `qz' comes from PATH.
-(if (equal (getenv "QUAZI_SMOKE_INSTALLED") "1")
+(if (equal (getenv "QZ_SMOKE_INSTALLED") "1")
     (progn
       (when (featurep 'quazi-mode) (error "quazi-mode was loaded before visiting a file"))
       (unless (string-prefix-p (expand-file-name package-user-dir)
@@ -18,9 +18,9 @@
         (error "quazi-mode is not installed under %s: %S"
                package-user-dir (locate-library "quazi-mode"))))
   (add-to-list 'load-path (expand-file-name ".." (file-name-directory load-file-name)))
-  (let ((command (getenv "QUAZI_LSP_COMMAND")))
+  (let ((command (getenv "QZ_LSP_COMMAND")))
     (unless (and command (not (string-empty-p command)))
-      (error "Set QUAZI_LSP_COMMAND to the qz executable"))
+      (error "Set QZ_LSP_COMMAND to the qz executable"))
     (setq quazi-lsp-command (list command "lsp")))
   (require 'quazi-mode))
 

@@ -17,7 +17,7 @@ project through `quazi-mode`, lets Eglot start `qz lsp`, and requires hover
 on a literal and go-to-definition of a function to be answered:
 
 ```bash
-QUAZI_LSP_COMMAND=/absolute/path/to/qz emacs --batch -l tests/eglot-smoke.el
+QZ_LSP_COMMAND=/absolute/path/to/qz emacs --batch -l tests/eglot-smoke.el
 ```
 
 It prints `PASS emacs eglot: ...` and exits non-zero on any failure (verified

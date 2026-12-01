@@ -18,7 +18,7 @@ ln -s "$qz_path" "$work_dir/bin/qz"
 packages="(setq package-user-dir \"$work_dir/elpa\" package-archives nil)"
 HOME=$work_dir "$EMACS" --batch -Q \
   --eval "(progn $packages (package-initialize) (package-install-file \"$repository_dir/quazi-mode.el\"))"
-env -u QUAZI_LSP_COMMAND HOME="$work_dir" PATH="$work_dir/bin:$PATH" QUAZI_SMOKE_INSTALLED=1 \
+env -u QZ_LSP_COMMAND HOME="$work_dir" PATH="$work_dir/bin:$PATH" QZ_SMOKE_INSTALLED=1 \
   "$EMACS" --batch -Q --eval "(progn $packages (package-initialize))" \
   -l "$repository_dir/tests/eglot-smoke.el"
 printf 'PASS Emacs package install smoke\n'
