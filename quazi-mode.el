@@ -22,7 +22,7 @@
 (defcustom quazi-enable-eglot t "Start Eglot in Quazi buffers." :type 'boolean :group 'quazi)
 
 (defconst quazi--font-lock-keywords
-  `((,(regexp-opt '("fn" "struct" "union" "enum" "trait" "impl" "type" "import" "pub" "const" "var" "ret" "if" "else" "while" "for" "in" "match" "break" "continue" "unsafe" "as") 'symbols) . font-lock-keyword-face)
+  `((,(regexp-opt '("fn" "struct" "union" "enum" "trait" "impl" "type" "import" "pub" "const" "var" "ret" "if" "else" "for" "in" "match" "break" "continue" "unsafe" "as") 'symbols) . font-lock-keyword-face)
     ("@[[:alpha:]_][[:alnum:]_]*" . font-lock-preprocessor-face)
     ("\\_<\\(true\\|false\\|none\\)\\_>" . font-lock-constant-face)
     ("\\_<[[:upper:]][[:alnum:]_]*\\_>" . font-lock-type-face)))
